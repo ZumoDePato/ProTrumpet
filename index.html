@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brasso"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>Brasso · técnica de trompeta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -448,6 +451,10 @@ body.hasTabs main.view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .drate .r-mal[aria-pressed=true]{background:light-dark(#cc4f36,#e07a62);color:#fff}.drate .r-regular[aria-pressed=true]{background:var(--soft);color:var(--bg)}.drate .r-bien[aria-pressed=true]{background:light-dark(#1f8f6c,#58b59c);color:#fff}
 .dchk{width:100%;margin-top:10px;min-height:40px;border-radius:12px;background:var(--bg);font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--chip2)}
 .dchk[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.dicfg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dicfg .chip{min-height:38px;font-size:14px;padding:0 14px}
+.dicfg2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dicfg2 button{font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border-radius:999px;background:var(--accSoft)}
+.dswap{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:18px;font-weight:700;flex:none}
+.dirnd{margin-top:18px}
 .dinote{color:var(--soft);font-size:13.5px;margin:16px 0 0;line-height:1.4}
 .distat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.distat div{background:var(--chip);border-radius:16px;padding:12px}.distat b{display:block;font-size:22px;font-weight:800}.distat small{display:block;color:var(--soft);font-size:12px;line-height:1.25}
 .dilist{margin-top:8px}.dihr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--chip2)}.dihr>span{flex:1;min-width:0}.dihr b{display:block;font-size:15px}.dihr small{display:block;color:var(--soft);font-size:12.5px}
@@ -457,6 +464,9 @@ body.hasTabs main.view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* adaptación a la pantalla (Safari / app web) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* sin zoom: ni pellizco ni doble toque; los campos a 16px para que Safari no amplíe al escribir */
+html,body{touch-action:pan-x pan-y}button,a,input,select,textarea,label,summary{touch-action:manipulation}
+@supports(-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}
 body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 .wrapx{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 .transport{padding-left:max(3vw,12px,env(safe-area-inset-left));padding-right:max(3vw,12px,env(safe-area-inset-right))}
@@ -626,6 +636,14 @@ const L=[
  {id:'clarke-elem',autor:'Herbert L. Clarke',obra:'Elementary Studies',anio:1909,tipo:'patron',
   info:'30 lecciones y 116 ejercicios: de valores largos en una octava hasta todas las tonalidades mayores.',
   grupos:[{t:'Lecciones',ej:nums(30,n=>'Lección '+n)}]},
+ {id:'jazz-iivi',autor:'Jazz',obra:'Licks II–V–I',credito:'Vocabulario de jazz · cifrado en la tonalidad escrita (Si♭)',tipo:'estudio',direct:true,oculto:true,
+  grupos:[{t:'Licks',ej:[P('Lick 1 · Arpegio y bajada cromática',{modo:'mayor',keep:true,notas:"[2:m7]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7]7/8 2'/8 4'/8 3'/8 b3'/8 2'/8 1'/8 7/8 | [1:maj7]1'/4 7/8 5/8 3/2 | r/1",tip:'Sube por el arpegio del ii y baja cromáticamente desde la 13.ª del V (Mi–Mi♭–Re) hasta resolver la 3.ª (Si) en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 2 · Rodeos',{modo:'mayor',keep:true,notas:"[2:m7]2/8 3/8 4/8 6/8 1'/8 6/8 b6/8 5/8 | [5:7]4/8 3/8 2/8 1/8 7,/8 2/8 4/8 b6/8 | [1:maj7]5/8 4/8 #2/8 3/2 r/8 | r/1",tip:'Rodeo (enclosure): rodea la nota de llegada por arriba y por abajo (Fa–Re♯–Mi). El La♭ del V es la 9.ª menor que cae a Sol. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 3 · Digital 1-2-3-5',{modo:'mayor',keep:true,notas:"[2:m7]2/8 3/8 4/8 6/8 1'/8 6/8 4/8 3/8 | [5:7]5/8 6/8 7/8 2'/8 4'/8 2'/8 7/8 6/8 | [1:maj7]5/4 3/4 1/2 | r/1",tip:'Patrón 1-2-3-5 sobre cada acorde: define la armonía aunque toques sin base. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 4 · Bebop con 9.ª menor',{modo:'mayor',keep:true,notas:"[2:m7]6/8 1'/8 3'/8 5'/8 4'/8 2'/8 1'/8 6/8 | [5:7]4'/8 2'/8 7/8 5/8 b6/8 5/8 4/8 2/8 | [1:maj7]3/4 5/4 7/2 | r/1",tip:'Arpegio 3-5-7-9 en el ii y 9.ª menor de paso en el V; acaba en la 7.ª mayor, sonido muy de bebop. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 5 · Notas guía',{modo:'mayor',keep:true,notas:"[2:m7]4/1 | [5:7]4/1 | [1:maj7]3/1 | r/1 | [2:m7]1'/1 | [5:7]7/1 | [1:maj7]7/1 | r/1",tip:'Las notas guía (3.ª y 7.ª) se mueven medio tono o se quedan quietas. Cántalas antes de tocar: son el esqueleto de cualquier línea. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 6 · Menor: arpegio y 9.ª menor',{modo:'armonica',keep:true,notas:"[2:m7b5]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7b9]7,/8 2/8 4/8 6/8 5/8 4/8 3/8 2/8 | [1:m6]1/4 3/4 5/2 | r/1",tip:'II–V–I menor: arpegio del semidisminuido y del dominante con 9.ª menor (Si–Re–Fa–La♭) hasta la tónica menor. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 7 · Menor descendente',{modo:'armonica',keep:true,notas:"[2:m7b5]1'/8 6/8 4/8 2/8 1/8 2/8 4/8 6/8 | [5:7b9]7/4 6/8 5/8 4/8 2/8 7,/8 5,/8 | [1:m6]1/2 r/2 | r/1",tip:'Baja por el semidisminuido y vuelve a subir; en el V, la 9.ª menor cae a la fundamental y la 3.ª resuelve en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'})]}]},
  {id:'clarke-tec',autor:'Herbert L. Clarke',obra:'Technical Studies',anio:1912,tipo:'patron',direct:true,
   info:'Edición original de 1912. Cada estudio es un modelo en Do mayor; elige la tonalidad y la escala debajo.',
   grupos:[{t:'Estudios',ej:[P('Estudio 1'),P('Estudio 2'),P('Estudio 3'),P('Estudio 4')]}]},
@@ -733,10 +751,10 @@ function makeCtx(keyI,scaleId,rangeId){
  const tonic={s:t.s,o,a:t.a},tm=midiOf(tonic),nOct=tm+24<=R.top?2:1,len=sc.S.length;
  const flatKey=t.a<0||(t.s===3&&t.a===0);
  const deg=(i,dir=1)=>{const oc=Math.floor(i/len),j=((i%len)+len)%len,m=tm+sc.S[j]+12*oc;
-  if(sc.L)return spellLetter(m,Lof(tonic)+sc.L[j]+7*oc);
+  if(sc.L){const r=spellLetter(m,Lof(tonic)+sc.L[j]+7*oc);if(Math.abs(r.a)<2)return r;return spell(m,flatKey?PC_FLAT:PC_SHARP)}
   if(j===0)return {s:tonic.s,o:tonic.o+oc,a:tonic.a};
   return spell(m,sc===SCALES.cromatica?(dir>0?PC_SHARP:PC_FLAT):(flatKey?PC_FLAT:PC_SHARP))};
- return {R,sc,tonic,tm,nOct,len,deg,fifths:f,top:R.top,range:rangeId,
+ return {R,sc,tonic,tm,nOct,len,deg,fifths:f,top:R.top,range:rangeId,ki:keyI,sid:scaleId,
   keyName:pname(tonic)+' '+sc.n};
 }
 
@@ -845,9 +863,10 @@ const tonicIndex=t=>{const m=String(t||'C').match(/^([A-G])([#b]?)$/);if(!m)retu
  if(i>=0)return i;const pc=(STEP_SEMI[s]+a+12)%12;return TONICS.findIndex(x=>(STEP_SEMI[x.s]+x.a+12)%12===pc)};
 const DEN={1:48,2:24,4:12,8:6,16:3};
 /* lee la notación y devuelve eventos con grado (sin altura todavía) */
-function parseMet(str,bar){const out=[],errs=[];let dyn=null,slurOpen=[],pos=0,barNo=1;
+function parseMet(str,bar){const out=[],errs=[];let dyn=null,slurOpen=[],pos=0,barNo=1,pendCh=null;
  for(const tk0 of String(str||'').trim().split(/\s+/).filter(Boolean)){let tk=tk0;
   if(tk==='|'||tk==='||'){if(pos%bar!==0)errs.push('compás '+barNo+': '+(pos%bar)+'/'+bar);barNo++;pos=Math.ceil(pos/bar)*bar;continue}
+  const cm=tk.match(/^\[(##|bb|#|b)?([1-7]):([^\]]*)\](.*)$/);if(cm){pendCh={deg:+cm[2]-1,alt:{'#':1,'##':2,'b':-1,'bb':-2}[cm[1]||'']||0,q:cm[3]};tk=cm[4];if(!tk)continue}
   const dm=tk.match(/^\{(ppp|pp|p|mp|mf|f|ff|fff|sfz|fp)\}(.*)$/);if(dm){dyn=dm[1];tk=dm[2];if(!tk)continue}
   let open=0;while(tk[0]==='('){open++;tk=tk.slice(1)}
   let close=0,tie=false,art=null;
@@ -857,7 +876,7 @@ function parseMet(str,bar){const out=[],errs=[];let dyn=null,slurOpen=[],pos=0,b
   if(!m){errs.push('no entiendo «'+tk0+'»');continue}
   let d=DEN[m[5]];if(m[6])d=d*1.5;if(m[7])d=d*2/3;
   if(d!==Math.round(d)){errs.push('duración no admitida «'+tk0+'»');continue}
-  const e={d};if(m[7]&&d===4)e.tup=true;
+  const e={d};if(m[7]&&d===4)e.tup=true;if(pendCh){e.chd=pendCh;pendCh=null}
   if(m[1]!=='r'){e.deg=+m[3]-1;e.alt={'#':1,'##':2,'b':-1,'bb':-2}[m[2]||'']||0;e.oct=(m[4].match(/'/g)||[]).length-(m[4].match(/,/g)||[]).length;
    if(dyn){e.dyn=dyn;dyn=null}if(art)e.art=art;if(tie)e.tie=true;if(hair)e.hair=hair}
   for(let k=0;k<open;k++)slurOpen.push(out.length);
@@ -868,25 +887,33 @@ function parseMet(str,bar){const out=[],errs=[];let dyn=null,slurOpen=[],pos=0,b
  return {ev:out,errs}}
 /* da altura a cada grado en la tonalidad/escala elegidas y lo encaja en el registro de la trompeta (escrito Fa♯3–Do6) */
 /* ortografía de las notas alteradas: la más legible según la tonalidad y la dirección (sube con ♯, baja con ♭), sin dobles alteraciones ni Mi♯/Si♯/Do♭/Fa♭ */
-function respellMet(ev,ctx){const dia=[0,1,2,3,4,5,6].map(i=>ctx.deg(i,1));const pcs=dia.map(d=>((STEP_SEMI[d.s]+d.a)%12+12)%12);
+function respellMet(ev,ctx,keep){const dia=[0,1,2,3,4,5,6].map(i=>ctx.deg(i,1));const pcs=dia.map(d=>((STEP_SEMI[d.s]+d.a)%12+12)%12);
  const ps=ev.map((e,i)=>e.p?i:-1).filter(i=>i>=0);
- ps.forEach((i,k)=>{const e=ev[i];if(!e.alt0&&Math.abs(e.p.a)<2)return;const m=midiOf(e.p),pc=((m%12)+12)%12;if(pcs.includes(pc)&&!e.alt0)return;
+ ps.forEach((i,k)=>{const e=ev[i];if(!e.alt0&&Math.abs(e.p.a)<2)return;const m=midiOf(e.p),pc=((m%12)+12)%12;if(pcs.includes(pc)&&!e.alt0&&Math.abs(e.p.a)<2)return;
+  if(keep){const q=e.p;if(Math.abs(q.a)<2&&!((q.s===2&&q.a===1)||(q.s===6&&q.a===1)||(q.s===0&&q.a===-1)||(q.s===3&&q.a===-1)))return}
   const nx=k+1<ps.length?midiOf(ev[ps[k+1]].p):null,pv=k>0?midiOf(ev[ps[k-1]].p):null;
   const up=nx!=null&&nx!==m?nx>m:pv!=null?pv<m:true;
   const cand=[];dia.forEach((d,j)=>{if((pcs[j]+1)%12===pc)cand.push({s:d.s,a:d.a+1,k:'u'});if((pcs[j]+11)%12===pc)cand.push({s:d.s,a:d.a-1,k:'d'});if(pcs[j]===pc)cand.push({s:d.s,a:d.a,k:'='})});
   const odd=c=>(c.s===2&&c.a===1)||(c.s===6&&c.a===1)||(c.s===0&&c.a===-1)||(c.s===3&&c.a===-1);
   const sc=c=>(Math.abs(c.a)>1?100:0)+(odd(c)?3:0)+(c.k==='='?0:(c.k==='u')===up?0:1);
-  cand.sort((a,b)=>sc(a)-sc(b));const c=cand[0];if(!c||Math.abs(c.a)>1)return;
+  cand.sort((a,b)=>sc(a)-sc(b));let c=cand[0];if(!c||Math.abs(c.a)>1){if(Math.abs(e.p.a)<2)return;const q=spell(m,up?PC_SHARP:PC_FLAT);c={s:q.s,a:q.a}}
   e.p={s:c.s,a:c.a,o:Math.round((m-c.a-STEP_SEMI[c.s])/12)-1}})}
-function realizeMet(parsed,ctx,lo){const ev=parsed.ev.map(e=>{if(e.deg==null)return {...Rr(e.d),...(e.tup?{tup:true}:{})};
-  const p={...ctx.deg(e.deg+ctx.len*e.oct,1)};p.a+=e.alt;const n={...e,p,alt0:e.alt};delete n.deg;delete n.alt;delete n.oct;return n});
+/* cifrado americano de un acorde por grado, en la tonalidad escrita */
+const chName=(c,ctx)=>{const r={...ctx.deg(c.deg,1)};r.a+=c.alt;return 'CDEFGAB'[r.s]+(r.a>0?'♯'.repeat(r.a):r.a<0?'♭'.repeat(-r.a):'')+String(c.q).replace(/b/g,'♭').replace(/#/g,'♯').replace('dim7','°7').replace('m7♭5','ø7')};
+/* ctx: escala con la que se calculan las alturas; ctxS: la que decide la ortografía (armadura). Los grados se cuentan como pasos desde la tónica,
+   así «7,» es siempre la nota de la escala justo debajo de la tónica, también en escalas de 5 o 6 notas.
+   Si una alteración del modelo cae justo en la nota vecina de la escala elegida (p. ej. ♭3 en menor), se toca la nota de la escala: así no hay notas repetidas. */
+function realizeMet(parsed,ctx,lo,keep,ctxS,allAlt){ctxS=ctxS||ctx;const ev=parsed.ev.map(e=>{if(e.deg==null)return {...Rr(e.d),...(e.tup?{tup:true}:{}),...(e.chd?{ch:chName(e.chd,ctxS)}:{})};
+  const i=e.deg+7*e.oct;let alt=e.alt;const p={...ctx.deg(i,1)};
+  if(alt&&!allAlt){const nb=ctx.deg(i+Math.sign(alt),1);if(midiOf(nb)===midiOf(p)+alt)alt=0}
+  p.a+=alt;const n={...e,p,alt0:allAlt?1:alt};if(e.chd)n.ch=chName(e.chd,ctxS);delete n.chd;delete n.deg;delete n.alt;delete n.oct;return n});
  const ms=ev.filter(e=>e.p).map(e=>midiOf(e.p));
  if(ms.length){let best=0,bs=1e9;for(const sh of[-24,-12,0,12,24]){const lo0=Math.min(...ms)+sh,hi=Math.max(...ms)+sh;const s=lo!=null?Math.abs(lo0-lo)+(lo0>lo?0.5:0)+Math.max(0,54-lo0)*3+Math.max(0,hi-86)*3:Math.max(0,54-lo0)*2+Math.max(0,hi-84)*2+Math.abs((lo0+hi)/2-69)*0.05;if(s<bs){bs=s;best=sh}}
   if(best)ev.forEach(e=>{if(e.p)e.p={...e.p,o:e.p.o+best/12}})}
- respellMet(ev,ctx);ev.forEach(e=>{delete e.alt0;if(e.p)e.f=fOf(e.p)});return ev}
+ respellMet(ev,ctxS,keep);ev.forEach(e=>{delete e.alt0;if(e.p)e.f=fOf(e.p)});return ev}
 function metGen(ctx,v){const x=MET_EX[v];if(!x||!x.notas)return {ev:[],empty:'Pendiente de transcribir. Sube el PDF de la edición original (IMSLP) para pasarlo nota a nota.'};
- const ts=x.c||'4/4';useMeter(ts);const P=parseMet(x.notas,BAR);const ev=realizeMet(P,ctx,x.lo);
- const base='Basado en '+x.m.autor+', '+x.m.obra+(x.m.anio?' ('+x.m.anio+')':'');
+ const ts=x.c||'4/4';useMeter(ts);const P=parseMet(x.notas,BAR);const ctxP=x.cromat&&ctx.sid!=='mayor'?makeCtx(ctx.ki,'mayor',ctx.range):ctx;const ev=realizeMet(P,ctxP,x.lo,x.keep,ctx,!!x.cromat);
+ const base=x.m.credito||('Basado en '+x.m.autor+', '+x.m.obra+(x.m.anio?' ('+x.m.anio+')':''));
  return {ev,ts,beam:x.bm,title:x.t,meta:base+(P.errs.length?' · ⚠ revisar: '+P.errs.slice(0,2).join('; '):''),
   tip:(x.tip?x.tip+' ':'')+base+'. '+(x.tipo==='patron'?'Puedes cambiar la tonalidad y la escala.':'Puedes transportarlo a cualquier tonalidad.')}}
 const metVars=()=>Object.values(MET_EX).filter(e=>e.notas).map(e=>[e.id,e.t]);
@@ -914,6 +941,7 @@ const PATS={
  cuartas:{n:'Cuartas',off:[0,3],du:[E_],mir:true},
  digital:{n:'1-2-3-5',off:[0,1,2,4],du:[E_],mir:true},
  arp7:{n:'Arpegios 1-3-5-7',off:[0,2,4,6],du:[E_],mir:true},
+ arp9:{n:'Arpegios 3-5-7-9',off:[2,4,6,8],du:[E_],mir:true},
  triadas:{n:'Tríadas en tresillo',off:[0,2,4],du:[TR_],mir:true},
  sec5431:{n:'Secuencia 5-4-3-1',off:[4,3,2,0],du:[E_],mir:false},
  cantabile:{n:'Cantabile',off:[0,1,2,4],du:[Q_,E_,E_,H_],mir:false},
@@ -1153,6 +1181,8 @@ function drawSystem(sys,xEnd,first,last,sc,fing){const c=new Cv();
   cy=above?Math.min(cy,need):Math.max(cy,need);const t=above?2.2:-2.2;
   const c1=[pA[0]+L*0.22,cy],c2=[pB[0]-L*0.22,cy];
   c.path([['M',...pA],['C',...c1,...c2,...pB],['C',c2[0],cy+t,c1[0],cy+t,...pA],['Z']],{fill:'ink'})}
+ // cifrado de acordes
+ {const its=sys.flatMap(m=>m).filter(it=>it.e.ch);if(its.length){let hy=-6;for(const it of notes){hy=Math.min(hy,it.y-8,it.ey!=null?it.ey-6:hy)}const y=Math.min(-16,hy-8);for(const it of its)c.text(it.x-5,y,it.e.ch,13,'b','start','ink')}}
  // labels above
  for(const it of notes){if(!it.e.lab)continue;const up=dirOf.get(it)==='up';let top=Math.min(-8,(up&&it.ey!=null?it.ey:it.y)-10);
   c.text(it.x,top-10,it.e.lab,10,'i','middle',it.e.bend?'acc':'soft')}
@@ -1930,8 +1960,12 @@ const JPRE=[
  ['pat','arp7','mixolidia','Arpegios de 7.ª','1-3-5-7 sobre cada grado'],
  ['pat','digital','dorica','Patrón 1-2-3-5','Digital pattern, sonido dórico'],
  ['pat','rodeo','mayor','Rodeos (enclosures)','Aproximación cromática y diatónica'],
+ ['pat','arp9','dorica','Arpegios 3-5-7-9','Desde la 3.ª: el sonido de las tensiones'],
+ ['pat','triadas','mixolidia','Tríadas en tresillo','Agilidad sobre el dominante'],
  ['pat','sec5431','mixolidia','Secuencia 5-4-3-1','Línea típica sobre el dominante'],
  ['esc','t4','pentam','Pentatónica en cuartas','Sonido moderno, saltos abiertos'],
+ ['esc','corcheas','bluesM','Blues mayor','El blues con la 3.ª mayor'],
+ ['esc','corcheas','melodica','Menor melódica','Para el ii–V menor y el alterado'],
  ['esc','t3','dorica','Dórica en terceras','Para el ii y los temas modales'],
  ['esc','corcheas','tonos','Tonos enteros','Para dominantes alterados']];
 const jline=x=>`<div class="rl"><b>${escH(x.t)}</b><small>${escH(x.c)} · ${escH(x.f)}</small></div>`;
@@ -1945,10 +1979,12 @@ R.jz=()=>{const el=$('#estJ');const f=JZ.filter(x=>(!RS.jtag||x.g===RS.jtag)&&ma
  el.innerHTML=`<div class="rbook"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><b>Real Book</b><small>Muy pronto: aquí irá tu Real Book con buscador, como el repertorio orquestal.</small></span></div>
  <h2 class="sect">Escalas de jazz</h2><div class="tiles jt">${jt(p=>p[0]==='esc')}</div>
  <h2 class="sect">Lenguaje</h2><div class="tiles jt">${jt(p=>p[0]==='pat')}</div>
+ <h2 class="sect">Licks II–V–I</h2><p class="hint">Con cifrado encima. Cambia el tono abajo en el ejercicio, o deja que te toque uno al azar.</p><div class="tiles jt"><button class="tile jrnd" data-lk="rnd"><b>Lick al azar</b><small>En un tono al azar</small></button>${Object.values(MET_EX).filter(x=>x.met==='jazz-iivi').map(x=>`<button class="tile" data-lk="${x.id}"><b>${escH(x.t.split(' · ')[1])}</b><small>${escH(x.t.split(' · ')[0])} · ${x.modo==='mayor'?'mayor':'menor'}</small></button>`).join('')}</div>
  <h2 class="sect">Standards</h2>${rseg('jmode',[['lista','Lista'],['ruleta','Ruleta']],RS.jmode)}
  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="jq" type="search" placeholder="Buscar tema, autor o estilo" value="${escH(jq)}" autocomplete="off"><span class="cnt">${f.length}</span></div>${tags}
  <div class="rbody">${body}</div><p class="hint">Tonalidades del Real Book en concierto; la columna Si♭ es lo que lees tú. Comprueba la tonalidad con tu grupo: muchas versiones cambian.</p>`;
  el.classList.remove('tabin');
+ el.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const L=Object.values(MET_EX).filter(x=>x.met==='jazz-iivi');let x=MET_EX[b.dataset.lk];if(!x){x=L[Math.floor(Math.random()*L.length)];st.key=Math.floor(Math.random()*12)}st.vars.met=x.id;st.scale=x.modo;save();location.hash='met'});
  el.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{const p=JPRE[+b.dataset.jp];st.vars[p[0]]=p[1];st.scale=p[2];save();location.hash=p[0]});
  el.querySelectorAll('#jmode button').forEach(b=>b.onclick=()=>{RS.jmode=b.dataset.v;jcur=null;rsave();R.jz()});
  el.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{RS.jtag=b.dataset.tag;jcur=null;rsave();R.jz()});
@@ -2034,12 +2070,12 @@ let mq='',mOpen={};try{mOpen=JSON.parse(localStorage.getItem('campana_mopen')||'
 R.mtl=()=>{const el=$('#mtl');const q=nrm(mq).split(/\s+/).filter(Boolean);
  const hit=(m,e)=>!q.length||q.every(t=>nrm([m.autor,m.obra,m.anio,e?e.t:''].join(' ')).includes(t));
  const ready=m=>m.grupos.reduce((a,g)=>a+g.ej.filter(e=>e.notas).length,0),total=m=>m.grupos.reduce((a,g)=>a+g.ej.length,0);
- const list=MET_DATA.map(m=>{const gs=m.grupos.map(g=>({g,ej:g.ej.filter(e=>hit(m,e))})).filter(x=>x.ej.length);if(!gs.length)return '';
+ const list=MET_DATA.filter(m=>!m.oculto).map(m=>{const gs=m.grupos.map(g=>({g,ej:g.ej.filter(e=>hit(m,e))})).filter(x=>x.ej.length);if(!gs.length)return '';
   const op=q.length||mOpen[m.id];const r=ready(m),T=total(m);
   if(m.direct){const e0=m.grupos[0].ej[0];return `<details class="mdir" data-m="${m.id}"><summary data-ex="${e0.id}"><span class="tagm">${m.tipo==='patron'?'Patrones':'Estudios'}</span><span><b>${escH(m.autor.split(' ').pop())} · ${escH(m.obra)}</b><small>Basado en ${escH(m.autor)}, ${escH(m.obra)}${m.anio?' ('+m.anio+')':''} · ${m.grupos[0].ej.map(e=>e.t).join(', ')}</small></span></summary></details>`}
   return `<details data-m="${m.id}"${op?' open':''}><summary><span class="tagm">${m.tipo==='patron'?'Patrones':'Estudios'}</span><span><b>${escH(m.autor.split(' ').pop())} · ${escH(m.obra)}</b><small>Basado en ${escH(m.autor)}, ${escH(m.obra)}${m.anio?' ('+m.anio+')':''} · ${r}/${T} listos</small></span></summary>
    <div class="mb"><p class="hint">${escH(m.info||'')}</p>${gs.map(({g,ej})=>`<div class="grp">${m.grupos.length>1?`<p class="lab">${escH(g.t)}</p>`:''}${ej.map(e=>`<div class="xi${e.notas?'':' pend'}"><button class="xt" data-ex="${e.id}"><span><b>${escH(e.t)}</b><small>${e.tipo==='patron'?'Tonalidad y escala':'Tonalidad'}${e.c&&e.c!=='4/4'?' · '+e.c:''}</small></span><span class="st ${e.notas?'ok':'pd'}">${e.notas?'Listo':'Pendiente'}</span></button></div>`).join('')}</div>`).join('')}</div></details>`}).join('');
- const nR=MET_DATA.reduce((a,m)=>a+ready(m),0),nT=MET_DATA.reduce((a,m)=>a+total(m),0);
+ const nR=MET_DATA.filter(m=>!m.oculto).reduce((a,m)=>a+ready(m),0),nT=MET_DATA.filter(m=>!m.oculto).reduce((a,m)=>a+total(m),0);
  el.innerHTML=`<div class="hero"><h1>Métodos</h1><p>Métodos clásicos de dominio público, en sus ediciones originales. Cada ejercicio se transporta a cualquier tonalidad; los de patrones, también a cualquier escala.</p></div>
  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Buscar método o ejercicio" value="${escH(mq)}" autocomplete="off"><span class="cnt">${nR}/${nT}</span></div>
  <div class="mref mtl rbody">${list||'<p class="hint">Nada coincide con la búsqueda.</p>'}</div>
@@ -2237,8 +2273,14 @@ const DI_CUR=(()=>{const L=[],add=(sc,ks)=>ks.forEach(k=>L.push(sc+':'+k));
  add('dorica',DI_CIRC);add('mixolidia',DI_CIRC);add('lidia',DI_CIRC);add('frigia',DI_CIRC);add('oriental',DI_CIRC);add('tonos',[0,1]);
  return L.filter(id=>SCALES[id.split(':')[0]])})();
 const DI_RATE={mal:'Mal',regular:'Regular',bien:'Bien'},DI_T0=60,DI_STEP=4;
-let DI={v:1,days:[],blocks:[],nx:0};
+const DI_TIPOS=[...new Set(DI_CUR.map(id=>id.split(':')[0]))];
+let DI={v:2,days:[],blocks:[],intro:[]};
 try{const o=JSON.parse(localStorage.getItem('campana_diario')||'null');if(o&&o.days)DI=o}catch(e){}
+if(!DI.intro)DI.intro=DI_CUR.slice(0,DI.nx||0);delete DI.nx;
+DI.cfg=Object.assign({tipos:DI_TIPOS.slice(),keys:[0,1,2,3,4,5,6,7,8,9,10,11],orden:'prog'},DI.cfg||{});
+/* escalas que entran en el plan según tus ajustes (tipos y tonalidades) */
+const diPool=()=>DI_CUR.filter(id=>{const [t,k]=id.split(':');return DI.cfg.tipos.includes(t)&&DI.cfg.keys.includes(+k)});
+const diShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const diSave=()=>{try{localStorage.setItem('campana_diario',JSON.stringify(DI))}catch(e){}};
 const diYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const diFecha=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
@@ -2246,13 +2288,13 @@ const diName=id=>{const [sc,k]=id.split(':');try{return cap(makeCtx(+k,sc,st.ran
 const diDone=L=>Object.values(L.res||{}).some(r=>r.done);
 /* historial de una escala: un punto por día practicado en que se marcó como hecha */
 const diHist=(id,before)=>DI.days.filter(L=>L.res&&L.res[id]&&L.res[id].done&&(before==null||L.i<before)).map(L=>({d:L.d,i:L.i,bpm:L.res[id].bpm,r:L.res[id].r}));
-function diNewBlock(){const out=[];while(out.length<4&&DI.nx<DI_CUR.length)out.push(DI_CUR[DI.nx++]);
- if(out.length<4){/* sin escalas nuevas: las que llevan más tiempo sin tocarse o van peor */
-  const ex=new Set([...out,...DI.blocks.slice(-3).flat()]),now=DI.days.length;
-  const sc=id=>{const h=diHist(id),l=h[h.length-1];return (l?now-l.i:now+12)+(l?({mal:8,regular:4,bien:0}[l.r]??3):6)};
-  let pool=DI_CUR.slice(0,DI.nx).filter(id=>!ex.has(id));if(pool.length<4-out.length)pool=DI_CUR.slice(0,DI.nx).filter(id=>!out.includes(id));
-  pool.sort((a,b)=>sc(b)-sc(a));out.push(...pool.slice(0,4-out.length))}
- return out}
+function diFresh(n,skip){let c=diPool().filter(id=>!DI.intro.includes(id)&&!(skip||[]).includes(id));if(DI.cfg.orden==='rand')c=diShuf(c);return c.slice(0,n)}
+function diReview(n,skip){/* sin escalas nuevas: las que llevan más tiempo sin tocarse o van peor */
+ const P=diPool(),ex=new Set([...(skip||[]),...DI.blocks.slice(-3).flat()]),now=DI.days.length;
+ const sc=id=>{const h=diHist(id),l=h[h.length-1];return (l?now-l.i:now+12)+(l?({mal:8,regular:4,bien:0}[l.r]??3):6)+(DI.cfg.orden==='rand'?Math.random()*3:0)};
+ let pool=DI.intro.filter(id=>P.includes(id)&&!ex.has(id));if(pool.length<n)pool=DI.intro.filter(id=>!(skip||[]).includes(id));
+ return pool.sort((a,b)=>sc(b)-sc(a)).slice(0,n)}
+function diNewBlock(){const out=diFresh(4);DI.intro.push(...out);if(out.length<4)out.push(...diReview(4-out.length,out));return out}
 function diToday(){const t=diYmd(new Date());let L=DI.days[DI.days.length-1];
  if(L&&L.d===t)return L;
  if(L&&!diDone(L)){L.d=t;diSave();return L}/* el día anterior no se practicó: el plan no avanza */
@@ -2275,7 +2317,7 @@ function diTimer(k){const f=DIT[k];return `<div class="ditimer"><b data-tm="${k}
 function diRowHTML(id,L){const r=diRow(id,L),l=diLast(id,L),sug=l&&l.r==='bien'&&r.bpm<=l.bpm?l.bpm+DI_STEP:null;
  return `<div class="dirow${r.done?' ok':''}" data-id="${id}">
  <div class="dtop"><span><b>${escH(diName(id))}</b><small>${l?`Última vez: ${l.bpm} bpm${l.r?' · '+DI_RATE[l.r]:''} (${diFecha(l.d)})`:`Primera vez · empieza a ${DI_T0} bpm`}</small></span>
- <button class="dplay" data-act="play" aria-label="Tocar con partitura"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button></div>
+ ${L.nw.includes(id)&&!r.done?`<button class="dswap" data-act="swap" aria-label="Cambiar por otra">↻</button>`:''}<button class="dplay" data-act="play" aria-label="Tocar con partitura"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button></div>
  ${sug?`<button class="dsug" data-act="sug" data-v="${sug}">Salió bien: sube a ${sug} bpm</button>`:''}
  <div class="dctl"><div class="dtempo"><button data-act="m" aria-label="Más lento">−</button><b>${r.bpm}<small> bpm</small></b><button data-act="p" aria-label="Más rápido">+</button></div>
  <div class="drate">${Object.entries(DI_RATE).map(([k,n])=>`<button data-act="r" data-v="${k}" class="r-${k}" aria-pressed="${r.r===k}">${n}</button>`).join('')}</div></div>
@@ -2288,22 +2330,50 @@ function diSpark(h){if(h.length<2)return '';const W=110,H=30,v=h.map(x=>x.bpm),l
 function diHis(){const days=DI.days.filter(diDone),ids=[...new Set(days.flatMap(L=>Object.keys(L.res).filter(id=>L.res[id].done)))];
  if(!days.length)return `<p class="dinote">Aún no hay días practicados. Marca tus escalas como hechas en «Hoy» y aquí verás la evolución del tempo de cada una.</p>`;
  const rows=ids.map(id=>({id,h:diHist(id)})).sort((a,b)=>b.h[b.h.length-1].i-a.h[a.h.length-1].i);
- return `<div class="distat"><div><b>${days.length}</b><small>días practicados</small></div><div><b>${Math.min(DI.nx,DI_CUR.length)}/${DI_CUR.length}</b><small>escalas introducidas</small></div><div><b>${ids.length}</b><small>escalas tocadas</small></div></div>
+ return `<div class="distat"><div><b>${days.length}</b><small>días practicados</small></div><div><b>${DI.intro.length}</b><small>escalas introducidas</small></div><div><b>${ids.length}</b><small>escalas tocadas</small></div></div>
  <h2 class="sect">Tempo por escala</h2><div class="dilist">${rows.map(({id,h})=>{const a=h[0],z=h[h.length-1];return `<div class="dihr"><span><b>${escH(diName(id))}</b><small>${a.bpm} → ${z.bpm} bpm · ${h.length} ${h.length===1?'día':'días'} · ${diFecha(z.d)}</small></span>${diSpark(h)}<i class="dot r-${z.r||'na'}" title="${z.r?DI_RATE[z.r]:'Sin valorar'}"></i></div>`}).join('')}</div>
  <h2 class="sect">Días practicados</h2><div class="dilist">${days.slice().reverse().map(L=>{const ok=Object.keys(L.res).filter(id=>L.res[id].done);return `<div class="dihr"><span><b>${cap(diFecha(L.d))}</b><small>Bloque ${L.b+1} · día ${L.k}/3 · ${ok.length} ${ok.length===1?'escala':'escalas'}</small></span></div>`}).join('')}</div>`}
+/* ajustes del diario */
+function diCfgHTML(){const c=DI.cfg,P=diPool(),fresh=P.filter(id=>!DI.intro.includes(id)).length;
+ return `<h2 class="sect">Qué escalas entran</h2><p class="dinote" style="margin-top:6px">Las que quites no saldrán como nuevas ni en el repaso final. Lo que ya has tocado se conserva.</p>
+ <div class="dicfg">${DI_TIPOS.map(t=>`<button class="chip" data-act="tipo" data-v="${t}" aria-pressed="${c.tipos.includes(t)}">${escH(cap(SCALES[t].n))}</button>`).join('')}</div>
+ <div class="dicfg2"><button data-act="tipos" data-v="mayor">Solo mayores</button><button data-act="tipos" data-v="menores">Solo menores</button><button data-act="tipos" data-v="jazz">Jazz y blues</button><button data-act="tipos" data-v="all">Todas</button></div>
+ <h2 class="sect">Tonalidades</h2><div class="dicfg">${KEY_N.map((n,k)=>`<button class="chip" data-act="key" data-v="${k}" aria-pressed="${c.keys.includes(k)}">${n}</button>`).join('')}</div>
+ <div class="dicfg2"><button data-act="keys" data-v="all">Las 12</button><button data-act="keys" data-v="easy">Hasta 3 alteraciones</button></div>
+ <h2 class="sect">Orden de las nuevas</h2><div class="seg ditab"><button data-act="orden" data-v="prog" aria-pressed="${c.orden==='prog'}">Progresivo</button><button data-act="orden" data-v="rand" aria-pressed="${c.orden==='rand'}">Aleatorio</button></div>
+ <p class="dinote">${c.orden==='prog'?'De más fácil a más difícil: mayores por el círculo de quintas, menores, pentatónicas y blues, modos…':'Las nuevas salen al azar entre las que has elegido.'} Quedan ${fresh} escalas nuevas de ${P.length}.</p>
+ <button class="mk wide" data-act="rehacer">Aplicar ya al bloque actual</button><p class="dinote" style="margin-top:8px">Cambia las 4 nuevas de este bloque por otras con estos ajustes. Si no, se aplican a partir del siguiente bloque.</p>`}
+const DI_EASY=[0,2,3,4,5,7,9,10];
+function diCfgAct(a,v){const c=DI.cfg;
+ if(a==='tipo'){const on=c.tipos.includes(v);if(on&&c.tipos.length===1)return toast('Deja al menos un tipo de escala');c.tipos=on?c.tipos.filter(x=>x!==v):[...c.tipos,v]}
+ else if(a==='tipos')c.tipos={mayor:['mayor'],menores:['menor','armonica','melodica'],jazz:['penta','pentam','blues','bluesM','dorica','mixolidia'],all:DI_TIPOS.slice()}[v].filter(t=>DI_TIPOS.includes(t));
+ else if(a==='key'){const k=+v,on=c.keys.includes(k);if(on&&c.keys.length===1)return toast('Deja al menos una tonalidad');c.keys=on?c.keys.filter(x=>x!==k):[...c.keys,k].sort((a,b)=>a-b)}
+ else if(a==='keys')c.keys=v==='all'?[0,1,2,3,4,5,6,7,8,9,10,11]:DI_EASY.slice();
+ else if(a==='orden')c.orden=v;
+ else if(a==='rehacer'){const L=diToday(),b=L.b,old=DI.blocks[b]||[];
+  DI.intro=DI.intro.filter(id=>!old.includes(id)||diHist(id).length);const nb=diFresh(4,old.filter(id=>diHist(id).length));DI.intro.push(...nb);if(nb.length<4)nb.push(...diReview(4-nb.length,nb));
+  if(!nb.length)return toast('No hay escalas con estos ajustes');DI.blocks[b]=nb;L.nw=nb.slice();for(const id of Object.keys(L.res))if(!L.rf.includes(id)&&!nb.includes(id)&&!L.res[id].done)delete L.res[id];
+  diSave();DIT.tab='hoy';toast('Bloque actualizado');R.dia();return}
+ diSave();R.dia()}
 R.dia=()=>{const el=$('#dia');const L=diToday();
  if(DIT.play){const p=DIT.play;DIT.play=null;const t=st.tempos['esc:'+(st.vars.esc||'corcheas')];const r=L.res[p];if(r&&t&&!r.done)r.bpm=t;diSave()}
  const all=[...L.nw,...L.rf],n=all.filter(id=>L.res[id]&&L.res[id].done).length;
  el.innerHTML=`<div class="hero"><h1>Diario de escalas</h1><p>Cada día, 4 escalas nuevas y 4 de refresco. Solo cuentan los días que practicas.</p></div>
- <div class="seg ditab"><button data-t="hoy" aria-pressed="${DIT.tab==='hoy'}">Hoy</button><button data-t="his" aria-pressed="${DIT.tab==='his'}">Historial</button></div>
+ <div class="seg ditab"><button data-t="hoy" aria-pressed="${DIT.tab==='hoy'}">Hoy</button><button data-t="his" aria-pressed="${DIT.tab==='his'}">Historial</button><button data-t="cfg" aria-pressed="${DIT.tab==='cfg'}">Ajustes</button></div>
  ${DIT.tab==='hoy'?`<div class="today dihead"><span class="ring" style="--p:${Math.round(n/all.length*100)}"><b>${n}/${all.length}</b></span><span><small>Hoy te toca</small><b>Bloque ${L.b+1} · día ${L.k}/3</b><em>${L.k===3?'Último día con estas escalas: llévalas a tu mejor tempo':L.k===1?'Escalas nuevas: empieza lento y limpio':'Repite y sube el tempo si salen bien'}</em></span></div>
  ${diFranja('nw','Escalas nuevas','10–15 min · las mismas 3 días: perfecciónalas y sube el tempo',L.nw,L)}
  ${L.rf.length?diFranja('rf','Refresco','5 min · escalas de bloques anteriores',L.rf,L):`<p class="dinote">En el primer bloque no hay refresco: céntrate en las 4 nuevas.</p>`}
- <p class="dinote">Toca ▶ para abrir la escala con partitura y metrónomo al tempo marcado. Al volver, se guarda el tempo al que la dejaste.</p>`:diHis()}`;
- el.onclick=e=>{const tb=e.target.closest('.ditab button');if(tb){DIT.tab=tb.dataset.t;R.dia();return}
+ <button class="mk wide dirnd" data-act="sorpresa">Escala al azar</button>
+ <p class="dinote">Toca ▶ para abrir la escala con partitura y metrónomo al tempo marcado. Al volver, se guarda el tempo al que la dejaste. Con ↻ cambias una escala nueva por otra.</p>`:DIT.tab==='cfg'?diCfgHTML():diHis()}`;
+ el.onclick=e=>{const tb=e.target.closest('.ditab button[data-t]');if(tb){DIT.tab=tb.dataset.t;R.dia();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(['tipo','tipos','key','keys','orden','rehacer'].includes(a)){diCfgAct(a,b.dataset.v);return}
+  if(a==='sorpresa'){const P=diPool(),id=P[Math.floor(Math.random()*P.length)];const [sc,k]=id.split(':'),v=st.vars.esc||'corcheas',l=diHist(id).pop();st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=l?l.bpm:DI_T0;save();toast(diName(id));location.hash='esc';return}
   if(a==='tgl'||a==='rst'){const f=DIT[b.dataset.f];if(a==='rst'){f.run=false;f.left=f.len;f.w10=0}else if(f.run){f.left=diLeft(f);f.run=false}else{if(f.left<=0)f.left=f.len;f.t=Date.now();f.run=true}R.dia();return}
   const row=b.closest('.dirow');if(!row)return;const id=row.dataset.id,r=diRow(id,L);
+  if(a==='swap'){if(r.done)return toast('Ya la has tocado: se queda');const i=L.nw.indexOf(id);if(i<0)return;
+   let n=diFresh(1,[...L.nw,...L.rf]);if(n.length)DI.intro.push(n[0]);else n=diReview(1,[...L.nw,...L.rf]);if(!n.length)return toast('No hay otra escala con tus ajustes');
+   if(!diHist(id).length)DI.intro=DI.intro.filter(x=>x!==id);L.nw[i]=n[0];const B=DI.blocks[L.b];const j=B.indexOf(id);if(j>=0)B[j]=n[0];delete L.res[id];diSave();R.dia();return}
   if(a==='play'){const [sc,k]=id.split(':');const v=st.vars.esc||'corcheas';st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=r.bpm;save();DIT.play=id;location.hash='esc';return}
   if(a==='m')r.bpm=Math.max(30,r.bpm-DI_STEP);else if(a==='p')r.bpm=Math.min(240,r.bpm+DI_STEP);else if(a==='sug')r.bpm=+b.dataset.v;
   else if(a==='r')r.r=r.r===b.dataset.v?null:b.dataset.v;else if(a==='done'){r.done=!r.done;if(r.done)buzz&&buzz(8)}
@@ -2313,7 +2383,7 @@ function paintDia(){const el=$('#diaCard');if(!el)return;const L=diToday(),all=[
  el.querySelector('.ring').style.setProperty('--p',Math.round(n/all.length*100));el.querySelector('.ring b').textContent=n+'/'+all.length;
  el.querySelector('em').textContent=`Bloque ${L.b+1} · día ${L.k}/3 · ${L.nw.slice(0,2).map(diName).join(', ')}…`}
 
-window.diDebug={get DI(){return DI},set DI(o){DI=o},diToday,diNewBlock,diName,diYmd,DI_CUR};
+window.diDebug={get DI(){return DI},set DI(o){DI=o},diToday,diNewBlock,diName,diYmd,DI_CUR,diPool};
 
 /* routing */
 const TPR={hoy:['ini'],rutina:['rut'],cronometro:['ent','cron'],metronomo:['ent','met'],afinador:['ent','afi'],notas:['ent','gen'],grabar:['gra'],audiciones:['aud'],biblioteca:['bib'],coach:['coa'],coachia:['coa'],progreso:['pro'],perfil:['per']};
@@ -2344,6 +2414,9 @@ function show(v,fwd){const same=view===v&&v==='tp';view=v;window.TP_ON=v==='tp';
  else{$('#barTitle').textContent=run?'Sesión':(cat().id==='met'&&MET_EX[vid()]?MET_EX[vid()].m.autor.split(' ').pop()+' · '+MET_EX[vid()].m.obra:cat().n);exControls();render(false)}}
 $('#back').onclick=()=>{if(view==='ex'&&run){location.hash='sesion';return}if(history.length>1&&location.hash)history.back();else location.hash=''};
 window.addEventListener('hashchange',route);
+/* bloquea el zoom en toda la app (Safari ignora user-scalable=no) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
 let ESTT='clasico';try{ESTT=localStorage.getItem('campana_estt')||'clasico'}catch(e){}
 function renderEst(){const j=ESTT==='jazz';if(!j)R.mref();$('#estC').hidden=j;$('#estJ').hidden=!j;$('#tabC').setAttribute('aria-selected',!j);$('#tabJ').setAttribute('aria-selected',j);$('#est').classList.toggle('isJ',j);if(j)R.jz()}
 document.querySelectorAll('.esttabs button').forEach(b=>b.onclick=()=>{if(ESTT===b.dataset.t)return;ESTT=b.dataset.t;try{localStorage.setItem('campana_estt',ESTT);history.replaceState(null,'','#'+ESTT)}catch(e){}buzz(6);renderEst();const sc=ESTT==='jazz'?$('#estJ'):$('#estC');sc.classList.remove('tabin');void sc.offsetWidth;sc.classList.add('tabin');window.scrollTo({top:0,behavior:'smooth'})});
@@ -2427,7 +2500,7 @@ function exControls(){const P=pse();$('#transport').hidden=!!P||view!=='ex';
  $('#run').hidden=!run;if(run)paintRun();
  $('#vars').hidden=!!run;
  const VL=c.id==='met'?c.vars.filter(([id])=>MET_EX[id]&&MET_EX[vid()]&&MET_EX[id].met===MET_EX[vid()].met):c.vars;
- const mNum=n=>{if(/^Estudio /.test(n))return n;const m=String(n).match(/\d+/);return m?m[0]:n};
+ const mNum=n=>{if(/^Estudio /.test(n))return n;if(/^Lick \d/.test(n))return n.split(' · ')[0];const m=String(n).match(/\d+/);return m?m[0]:n};
  $('#vars').innerHTML=VL.map(([id,n])=>`<button class="chip" data-id="${id}" aria-pressed="${id===vid()}">${c.id==='met'?mNum(n):n}</button>`).join('')+`<button class="chip dash" data-id="__rnd">Al azar</button>`;
  $('#keyBox').hidden=!c.scale||!!run;
  const kb=$('#keyBox');if(c.id==='met')$('#vars').after(kb);else $('#score').after(kb);
