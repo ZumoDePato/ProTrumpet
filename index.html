@@ -637,13 +637,13 @@ const L=[
   info:'30 lecciones y 116 ejercicios: de valores largos en una octava hasta todas las tonalidades mayores.',
   grupos:[{t:'Lecciones',ej:nums(30,n=>'Lección '+n)}]},
  {id:'jazz-iivi',autor:'Jazz',obra:'Licks II–V–I',credito:'Vocabulario de jazz · cifrado en la tonalidad escrita (Si♭)',tipo:'estudio',direct:true,oculto:true,
-  grupos:[{t:'Licks',ej:[P('Lick 1 · Arpegio y bajada cromática',{modo:'mayor',keep:true,notas:"[2:m7]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7]7/8 2'/8 4'/8 3'/8 b3'/8 2'/8 1'/8 7/8 | [1:maj7]1'/4 7/8 5/8 3/2 | r/1",tip:'Sube por el arpegio del ii y baja cromáticamente desde la 13.ª del V (Mi–Mi♭–Re) hasta resolver la 3.ª (Si) en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 2 · Rodeos',{modo:'mayor',keep:true,notas:"[2:m7]2/8 3/8 4/8 6/8 1'/8 6/8 b6/8 5/8 | [5:7]4/8 3/8 2/8 1/8 7,/8 2/8 4/8 b6/8 | [1:maj7]5/8 4/8 #2/8 3/2 r/8 | r/1",tip:'Rodeo (enclosure): rodea la nota de llegada por arriba y por abajo (Fa–Re♯–Mi). El La♭ del V es la 9.ª menor que cae a Sol. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 3 · Digital 1-2-3-5',{modo:'mayor',keep:true,notas:"[2:m7]2/8 3/8 4/8 6/8 1'/8 6/8 4/8 3/8 | [5:7]5/8 6/8 7/8 2'/8 4'/8 2'/8 7/8 6/8 | [1:maj7]5/4 3/4 1/2 | r/1",tip:'Patrón 1-2-3-5 sobre cada acorde: define la armonía aunque toques sin base. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 4 · Bebop con 9.ª menor',{modo:'mayor',keep:true,notas:"[2:m7]6/8 1'/8 3'/8 5'/8 4'/8 2'/8 1'/8 6/8 | [5:7]4'/8 2'/8 7/8 5/8 b6/8 5/8 4/8 2/8 | [1:maj7]3/4 5/4 7/2 | r/1",tip:'Arpegio 3-5-7-9 en el ii y 9.ª menor de paso en el V; acaba en la 7.ª mayor, sonido muy de bebop. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 5 · Notas guía',{modo:'mayor',keep:true,notas:"[2:m7]4/1 | [5:7]4/1 | [1:maj7]3/1 | r/1 | [2:m7]1'/1 | [5:7]7/1 | [1:maj7]7/1 | r/1",tip:'Las notas guía (3.ª y 7.ª) se mueven medio tono o se quedan quietas. Cántalas antes de tocar: son el esqueleto de cualquier línea. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 6 · Menor: arpegio y 9.ª menor',{modo:'armonica',keep:true,notas:"[2:m7b5]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7b9]7,/8 2/8 4/8 6/8 5/8 4/8 3/8 2/8 | [1:m6]1/4 3/4 5/2 | r/1",tip:'II–V–I menor: arpegio del semidisminuido y del dominante con 9.ª menor (Si–Re–Fa–La♭) hasta la tónica menor. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
-   P('Lick 7 · Menor descendente',{modo:'armonica',keep:true,notas:"[2:m7b5]1'/8 6/8 4/8 2/8 1/8 2/8 4/8 6/8 | [5:7b9]7/4 6/8 5/8 4/8 2/8 7,/8 5,/8 | [1:m6]1/2 r/2 | r/1",tip:'Baja por el semidisminuido y vuelve a subir; en el V, la 9.ª menor cae a la fundamental y la 3.ª resuelve en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'})]}]},
+  grupos:[{t:'Licks',ej:[P('Lick 1 · Arpegio y bajada cromática',{modo:'mayor',keep:true,notasm:"[2:m7|m7b5]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7|7b9]7/8 2'/8 4'/8 3'/8 2'/8 b2'/8 1'/8 7/8 | [1:maj7|m6]1'/4 7/8 5/8 3/2 | r/1",escalas:['mayor','armonica'],notas:"[2:m7|m7b5]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7|7b9]7/8 2'/8 4'/8 3'/8 b3'/8 2'/8 1'/8 7/8 | [1:maj7|m6]1'/4 7/8 5/8 3/2 | r/1",tip:'Sube por el arpegio del ii y baja cromáticamente desde la 13.ª del V (Mi–Mi♭–Re) hasta resolver la 3.ª (Si) en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 2 · Rodeos',{modo:'mayor',keep:true,notasm:"[2:m7|m7b5]2/8 3/8 4/8 6/8 1'/8 7/8 6/8 5/8 | [5:7|7b9]4/8 3/8 2/8 1/8 7,/8 2/8 4/8 6/8 | [1:maj7|m6]5/8 4/8 2/8 3/2 r/8 | r/1",escalas:['mayor','armonica'],notas:"[2:m7|m7b5]2/8 3/8 4/8 6/8 1'/8 6/8 b6/8 5/8 | [5:7|7b9]4/8 3/8 2/8 1/8 7,/8 2/8 4/8 b6/8 | [1:maj7|m6]5/8 4/8 #2/8 3/2 r/8 | r/1",tip:'Rodeo (enclosure): rodea la nota de llegada por arriba y por abajo (Fa–Re♯–Mi). El La♭ del V es la 9.ª menor que cae a Sol. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 3 · Digital 1-2-3-5',{modo:'mayor',keep:true,escalas:['mayor','armonica'],notas:"[2:m7|m7b5]2/8 3/8 4/8 6/8 1'/8 6/8 4/8 3/8 | [5:7|7b9]5/8 6/8 7/8 2'/8 4'/8 2'/8 7/8 6/8 | [1:maj7|m6]5/4 3/4 1/2 | r/1",tip:'Patrón 1-2-3-5 sobre cada acorde: define la armonía aunque toques sin base. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 4 · Bebop con 9.ª menor',{modo:'mayor',keep:true,escalas:['mayor','armonica'],notas:"[2:m7|m7b5]6/8 1'/8 3'/8 5'/8 4'/8 2'/8 1'/8 6/8 | [5:7|7b9]4'/8 2'/8 7/8 5/8 b6/8 5/8 4/8 2/8 | [1:maj7|m6]3/4 5/4 7/2 | r/1",tip:'Arpegio 3-5-7-9 en el ii y 9.ª menor de paso en el V; acaba en la 7.ª mayor, sonido muy de bebop. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 5 · Notas guía',{modo:'mayor',keep:true,escalas:['mayor','armonica'],notas:"[2:m7|m7b5]4/1 | [5:7|7b9]4/1 | [1:maj7|m6]3/1 | r/1 | [2:m7|m7b5]1'/1 | [5:7|7b9]7/1 | [1:maj7|m6]7/1 | r/1",tip:'Las notas guía (3.ª y 7.ª) se mueven medio tono o se quedan quietas. Cántalas antes de tocar: son el esqueleto de cualquier línea. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 6 · Menor: arpegio y 9.ª menor',{modo:'armonica',keep:true,escalas:['mayor','armonica'],notas:"[2:m7|m7b5]2/8 4/8 6/8 1'/8 3'/8 2'/8 1'/8 6/8 | [5:7|7b9]7,/8 2/8 4/8 6/8 5/8 4/8 3/8 2/8 | [1:maj7|m6]1/4 3/4 5/2 | r/1",tip:'II–V–I menor: arpegio del semidisminuido y del dominante con 9.ª menor (Si–Re–Fa–La♭) hasta la tónica menor. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'}),
+   P('Lick 7 · Menor descendente',{modo:'armonica',keep:true,escalas:['mayor','armonica'],notas:"[2:m7|m7b5]1'/8 6/8 4/8 2/8 1/8 2/8 4/8 6/8 | [5:7|7b9]7/4 6/8 5/8 4/8 2/8 7,/8 5,/8 | [1:maj7|m6]1/2 r/2 | r/1",tip:'Baja por el semidisminuido y vuelve a subir; en el V, la 9.ª menor cae a la fundamental y la 3.ª resuelve en la tónica. Practícalo en los 12 tonos: cambia la tonalidad abajo o pulsa «Al azar».'})]}]},
  {id:'clarke-tec',autor:'Herbert L. Clarke',obra:'Technical Studies',anio:1912,tipo:'patron',direct:true,
   info:'Edición original de 1912. Cada estudio es un modelo en Do mayor; elige la tonalidad y la escala debajo.',
   grupos:[{t:'Estudios',ej:[P('Estudio 1'),P('Estudio 2'),P('Estudio 3'),P('Estudio 4')]}]},
@@ -899,7 +899,8 @@ function respellMet(ev,ctx,keep){const dia=[0,1,2,3,4,5,6].map(i=>ctx.deg(i,1));
   cand.sort((a,b)=>sc(a)-sc(b));let c=cand[0];if(!c||Math.abs(c.a)>1){if(Math.abs(e.p.a)<2)return;const q=spell(m,up?PC_SHARP:PC_FLAT);c={s:q.s,a:q.a}}
   e.p={s:c.s,a:c.a,o:Math.round((m-c.a-STEP_SEMI[c.s])/12)-1}})}
 /* cifrado americano de un acorde por grado, en la tonalidad escrita */
-const chName=(c,ctx)=>{const r={...ctx.deg(c.deg,1)};r.a+=c.alt;return 'CDEFGAB'[r.s]+(r.a>0?'♯'.repeat(r.a):r.a<0?'♭'.repeat(-r.a):'')+String(c.q).replace(/b/g,'♭').replace(/#/g,'♯').replace('dim7','°7').replace('m7♭5','ø7')};
+const isMinorCtx=ctx=>SCALES[ctx.sid]&&SCALES[ctx.sid].S[2]===3;
+const chName=(c,ctx)=>{const r={...ctx.deg(c.deg,1)};r.a+=c.alt;const qs=String(c.q).split('|'),q=qs.length>1&&isMinorCtx(ctx)?qs[1]:qs[0];return 'CDEFGAB'[r.s]+(r.a>0?'♯'.repeat(r.a):r.a<0?'♭'.repeat(-r.a):'')+q.replace(/b/g,'♭').replace(/#/g,'♯').replace('dim7','°7').replace('m7♭5','ø7')};
 /* ctx: escala con la que se calculan las alturas; ctxS: la que decide la ortografía (armadura). Los grados se cuentan como pasos desde la tónica,
    así «7,» es siempre la nota de la escala justo debajo de la tónica, también en escalas de 5 o 6 notas.
    Si una alteración del modelo cae justo en la nota vecina de la escala elegida (p. ej. ♭3 en menor), se toca la nota de la escala: así no hay notas repetidas. */
@@ -912,7 +913,7 @@ function realizeMet(parsed,ctx,lo,keep,ctxS,allAlt){ctxS=ctxS||ctx;const ev=pars
   if(best)ev.forEach(e=>{if(e.p)e.p={...e.p,o:e.p.o+best/12}})}
  respellMet(ev,ctxS,keep);ev.forEach(e=>{delete e.alt0;if(e.p)e.f=fOf(e.p)});return ev}
 function metGen(ctx,v){const x=MET_EX[v];if(!x||!x.notas)return {ev:[],empty:'Pendiente de transcribir. Sube el PDF de la edición original (IMSLP) para pasarlo nota a nota.'};
- const ts=x.c||'4/4';useMeter(ts);const P=parseMet(x.notas,BAR);const ctxP=x.cromat&&ctx.sid!=='mayor'?makeCtx(ctx.ki,'mayor',ctx.range):ctx;const ev=realizeMet(P,ctxP,x.lo,x.keep,ctx,!!x.cromat);
+ const ts=x.c||'4/4';useMeter(ts);const P=parseMet(x.notasm&&isMinorCtx(ctx)?x.notasm:x.notas,BAR);const ctxP=x.cromat&&ctx.sid!=='mayor'?makeCtx(ctx.ki,'mayor',ctx.range):ctx;const ev=realizeMet(P,ctxP,x.lo,x.keep,ctx,!!x.cromat);
  const base=x.m.credito||('Basado en '+x.m.autor+', '+x.m.obra+(x.m.anio?' ('+x.m.anio+')':''));
  return {ev,ts,beam:x.bm,title:x.t,meta:base+(P.errs.length?' · ⚠ revisar: '+P.errs.slice(0,2).join('; '):''),
   tip:(x.tip?x.tip+' ':'')+base+'. '+(x.tipo==='patron'?'Puedes cambiar la tonalidad y la escala.':'Puedes transportarlo a cualquier tonalidad.')}}
@@ -980,7 +981,7 @@ const CATS=[
   tip:'Respira en el silencio y ataca sin preparar la nota: el sonido debe empezar ya en su centro, sin golpe ni rampa. En notas largas, el regulador (p < f > p) se reparte igual en las dos mitades.'}];
 
 function buildScore(st){const cat=CATS.find(c=>c.id===st.cat);const v=st.vars[cat.id]||cat.vars[0][0];
- let scl=cat.scale?st.scale:'mayor';if(cat.id==='met'){const x=MET_EX[v];if(x&&x.cromat&&!(SCALES[scl]&&SCALES[scl].S.length===7&&SCALES[scl].L))scl='mayor';else if(x&&(x.tipo==='estudio'||!MET_SCALES.includes(scl)))scl=x&&x.tipo==='estudio'?x.modo:(MET_SCALES.includes(scl)?scl:'mayor')}
+ let scl=cat.scale?st.scale:'mayor';if(cat.id==='met'){const x=MET_EX[v];if(x&&x.escalas)scl=x.escalas.includes(scl)?scl:x.modo;else if(x&&x.cromat&&!(SCALES[scl]&&SCALES[scl].S.length===7&&SCALES[scl].L))scl='mayor';else if(x&&(x.tipo==='estudio'||!MET_SCALES.includes(scl)))scl=x&&x.tipo==='estudio'?x.modo:(MET_SCALES.includes(scl)?scl:'mayor')}
  const ctx=makeCtx(st.key,scl,st.range);useMeter('4/4');const r=cat.gen(ctx,v);useMeter(r.ts);
  const vn=(cat.vars.find(x=>x[0]===v)||[v,v])[1];
  const sc={cat,v,ts:r.ts||'4/4',beam:r.beam,title:cat.n+' · '+(r.title||vn),tip:r.tip||cat.tip,fifths:cat.scale?ctx.fifths:0,ev:withRests(r.ev||[],cat.noRest?'off':st.rest),empty:r.empty,
@@ -1668,7 +1669,8 @@ const pse=()=>run&&PSE[run.plan[run.i].cat]?run.plan[run.i]:null;
 const cat=()=>CATS.find(c=>c.id===S().cat);
 const vid=()=>S().vars[S().cat]||cat().vars[0][0];
 const tk=()=>S().cat+':'+vid();
-const tempo=()=>st.tempos[tk()]||cat().tempo;
+/* tempo común: se mantiene al cambiar de ejercicio */
+const tempo=()=>st.tempoG||st.tempos[tk()]||cat().tempo;
 let sc=null,view='home';
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
 const STOP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>';
@@ -1979,7 +1981,7 @@ R.jz=()=>{const el=$('#estJ');const f=JZ.filter(x=>(!RS.jtag||x.g===RS.jtag)&&ma
  el.innerHTML=`<div class="rbook"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><b>Real Book</b><small>Muy pronto: aquí irá tu Real Book con buscador, como el repertorio orquestal.</small></span></div>
  <h2 class="sect">Escalas de jazz</h2><div class="tiles jt">${jt(p=>p[0]==='esc')}</div>
  <h2 class="sect">Lenguaje</h2><div class="tiles jt">${jt(p=>p[0]==='pat')}</div>
- <h2 class="sect">Licks II–V–I</h2><p class="hint">Con cifrado encima. Cambia el tono abajo en el ejercicio, o deja que te toque uno al azar.</p><div class="tiles jt"><button class="tile jrnd" data-lk="rnd"><b>Lick al azar</b><small>En un tono al azar</small></button>${Object.values(MET_EX).filter(x=>x.met==='jazz-iivi').map(x=>`<button class="tile" data-lk="${x.id}"><b>${escH(x.t.split(' · ')[1])}</b><small>${escH(x.t.split(' · ')[0])} · ${x.modo==='mayor'?'mayor':'menor'}</small></button>`).join('')}</div>
+ <h2 class="sect">Licks II–V–I</h2><p class="hint">Con cifrado encima. Cambia el tono abajo en el ejercicio, o deja que te toque uno al azar.</p><div class="tiles jt"><button class="tile jrnd" data-lk="rnd"><b>Lick al azar</b><small>En un tono al azar</small></button>${Object.values(MET_EX).filter(x=>x.met==='jazz-iivi').map(x=>`<button class="tile" data-lk="${x.id}"><b>${escH(x.t.split(' · ')[1])}</b><small>${escH(x.t.split(' · ')[0])} · mayor y menor</small></button>`).join('')}</div>
  <h2 class="sect">Standards</h2>${rseg('jmode',[['lista','Lista'],['ruleta','Ruleta']],RS.jmode)}
  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="jq" type="search" placeholder="Buscar tema, autor o estilo" value="${escH(jq)}" autocomplete="off"><span class="cnt">${f.length}</span></div>${tags}
  <div class="rbody">${body}</div><p class="hint">Tonalidades del Real Book en concierto; la columna Si♭ es lo que lees tú. Comprueba la tonalidad con tu grupo: muchas versiones cambian.</p>`;
@@ -2356,7 +2358,7 @@ function diCfgAct(a,v){const c=DI.cfg;
   diSave();DIT.tab='hoy';toast('Bloque actualizado');R.dia();return}
  diSave();R.dia()}
 R.dia=()=>{const el=$('#dia');const L=diToday();
- if(DIT.play){const p=DIT.play;DIT.play=null;const t=st.tempos['esc:'+(st.vars.esc||'corcheas')];const r=L.res[p];if(r&&t&&!r.done)r.bpm=t;diSave()}
+ if(DIT.play){const p=DIT.play;DIT.play=null;const t=st.tempoG||st.tempos['esc:'+(st.vars.esc||'corcheas')];const r=L.res[p];if(r&&t&&!r.done)r.bpm=t;diSave()}
  const all=[...L.nw,...L.rf],n=all.filter(id=>L.res[id]&&L.res[id].done).length;
  el.innerHTML=`<div class="hero"><h1>Diario de escalas</h1><p>Cada día, 4 escalas nuevas y 4 de refresco. Solo cuentan los días que practicas.</p></div>
  <div class="seg ditab"><button data-t="hoy" aria-pressed="${DIT.tab==='hoy'}">Hoy</button><button data-t="his" aria-pressed="${DIT.tab==='his'}">Historial</button><button data-t="cfg" aria-pressed="${DIT.tab==='cfg'}">Ajustes</button></div>
@@ -2368,13 +2370,13 @@ R.dia=()=>{const el=$('#dia');const L=diToday();
  el.onclick=e=>{const tb=e.target.closest('.ditab button[data-t]');if(tb){DIT.tab=tb.dataset.t;R.dia();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(['tipo','tipos','key','keys','orden','rehacer'].includes(a)){diCfgAct(a,b.dataset.v);return}
-  if(a==='sorpresa'){const P=diPool(),id=P[Math.floor(Math.random()*P.length)];const [sc,k]=id.split(':'),v=st.vars.esc||'corcheas',l=diHist(id).pop();st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=l?l.bpm:DI_T0;save();toast(diName(id));location.hash='esc';return}
+  if(a==='sorpresa'){const P=diPool(),id=P[Math.floor(Math.random()*P.length)];const [sc,k]=id.split(':'),v=st.vars.esc||'corcheas',l=diHist(id).pop();st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=st.tempoG=l?l.bpm:DI_T0;save();toast(diName(id));location.hash='esc';return}
   if(a==='tgl'||a==='rst'){const f=DIT[b.dataset.f];if(a==='rst'){f.run=false;f.left=f.len;f.w10=0}else if(f.run){f.left=diLeft(f);f.run=false}else{if(f.left<=0)f.left=f.len;f.t=Date.now();f.run=true}R.dia();return}
   const row=b.closest('.dirow');if(!row)return;const id=row.dataset.id,r=diRow(id,L);
   if(a==='swap'){if(r.done)return toast('Ya la has tocado: se queda');const i=L.nw.indexOf(id);if(i<0)return;
    let n=diFresh(1,[...L.nw,...L.rf]);if(n.length)DI.intro.push(n[0]);else n=diReview(1,[...L.nw,...L.rf]);if(!n.length)return toast('No hay otra escala con tus ajustes');
    if(!diHist(id).length)DI.intro=DI.intro.filter(x=>x!==id);L.nw[i]=n[0];const B=DI.blocks[L.b];const j=B.indexOf(id);if(j>=0)B[j]=n[0];delete L.res[id];diSave();R.dia();return}
-  if(a==='play'){const [sc,k]=id.split(':');const v=st.vars.esc||'corcheas';st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=r.bpm;save();DIT.play=id;location.hash='esc';return}
+  if(a==='play'){const [sc,k]=id.split(':');const v=st.vars.esc||'corcheas';st.vars.esc=v;st.cat='esc';st.key=+k;st.scale=sc;st.tempos['esc:'+v]=st.tempoG=r.bpm;save();DIT.play=id;location.hash='esc';return}
   if(a==='m')r.bpm=Math.max(30,r.bpm-DI_STEP);else if(a==='p')r.bpm=Math.min(240,r.bpm+DI_STEP);else if(a==='sug')r.bpm=+b.dataset.v;
   else if(a==='r')r.r=r.r===b.dataset.v?null:b.dataset.v;else if(a==='done'){r.done=!r.done;if(r.done)buzz&&buzz(8)}
   diSave();const y=window.scrollY;R.dia();window.scrollTo(0,y)}};
@@ -2505,8 +2507,8 @@ function exControls(){const P=pse();$('#transport').hidden=!!P||view!=='ex';
  $('#keyBox').hidden=!c.scale||!!run;
  const kb=$('#keyBox');if(c.id==='met')$('#vars').after(kb);else $('#score').after(kb);
  $('#keys').innerHTML=KEY_N.map((n,i)=>`<button data-id="${i}" aria-pressed="${i===st.key}">${n}</button>`).join('');
- const MX=c.id==='met'?MET_EX[vid()]:null;$('#scales').hidden=!!(MX&&MX.tipo==='estudio');
- $('#scales').innerHTML=SC_ORDER.filter(id=>!MX||MET_SCALES.includes(id)).map(id=>`<button class="chip" data-id="${id}" aria-pressed="${id===st.scale}">${cap(SCALES[id].n)}</button>`).join('');
+ const MX=c.id==='met'?MET_EX[vid()]:null;$('#scales').hidden=!!(MX&&MX.tipo==='estudio'&&!MX.escalas);
+ $('#scales').innerHTML=(MX&&MX.escalas?MX.escalas:SC_ORDER.filter(id=>!MX||MET_SCALES.includes(id))).map(id=>`<button class="chip" data-id="${id}" aria-pressed="${id===st.scale}">${MX&&MX.escalas?(id==='mayor'?'Mayor':'Menor'):cap(SCALES[id].n)}</button>`).join('');
  paintToggles();
  requestAnimationFrame(()=>['#vars','#keys','#scales'].forEach(s=>{const b=$(s+' [aria-pressed=true]');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.clientWidth/2}))}
 function paintToggles(){$('#metro').setAttribute('aria-pressed',st.metro);$('#loop').setAttribute('aria-pressed',st.loop);
@@ -2531,7 +2533,7 @@ function draw(anim){const box=$('#score');if(view!=='ex'||!sc)return;box.classLi
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>draw(false),120)}).observe($('#score'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>draw(false));
 new MutationObserver(()=>draw(false)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-app-theme']});
-const setT=d=>{const t=Math.max(30,Math.min(240,tempo()+d));st.tempos[tk()]=t;save();$('#tv').textContent='♩ '+t;if(playing){stop();play()}};
+const setT=d=>{const t=Math.max(30,Math.min(240,tempo()+d));st.tempos[tk()]=t;st.tempoG=t;save();$('#tv').textContent='♩ '+t;if(playing){stop();play()}};
 let hold;const rep=(el,d)=>{el.onpointerdown=()=>{setT(d);hold=setTimeout(function r(){setT(d);hold=setTimeout(r,90)},450)};el.onpointerup=el.onpointerleave=el.onpointercancel=()=>clearTimeout(hold)};
 rep($('#tmin'),-2);rep($('#tplus'),2);
 $('#metro').onclick=()=>{st.metro=!st.metro;save();paintToggles();toast(st.metro?'Metrónomo activado, con un compás de entrada':'Metrónomo desactivado')};
